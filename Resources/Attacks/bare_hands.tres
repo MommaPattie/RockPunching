@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://bivscokhvhuf8"]
+
+[ext_resource type="Script" uid="uid://d0qrvpspjadcj" path="res://Util/Composition/attack_data.gd" id="1_t2e3x"]
+
+[resource]
+script = ExtResource("1_t2e3x")
+damage = 6.9
+crit_chance = 42.0
+crit_modifier = 2.0
+metadata/_custom_type_script = "uid://d0qrvpspjadcj"

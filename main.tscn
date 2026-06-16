@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://pxw0k8lyag8w"]
+
+[ext_resource type="PackedScene" uid="uid://md34agmjj42j" path="res://Objects/Rocks/rock.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://gcoa57p4lxeg" path="res://Objects/player/player.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bdwnjudmmykh4" path="res://Assets/StylizedGrass/Assets/Stylized3DGrass.tscn" id="3_h2yge"]
+[ext_resource type="Shader" uid="uid://cmfbb6eacvg7x" path="res://ps1_post_process.gdshader" id="4_1bvp3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
+sky_top_color = Color(0.478431, 0.619608, 0.8, 1)
+sky_horizon_color = Color(0.736, 0.7584, 0.8, 1)
+ground_bottom_color = Color(0.478431, 0.619608, 0.8, 1)
+ground_horizon_color = Color(0.736, 0.7584, 0.8, 1)
+ground_curve = 0.15
+
+[sub_resource type="Sky" id="Sky_nqdyj"]
+sky_material = SubResource("ProceduralSkyMaterial_0xm2m")
+
+[sub_resource type="Environment" id="Environment_h2yge"]
+background_mode = 2
+sky = SubResource("Sky_nqdyj")
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+glow_normalized = true
+glow_bloom = 0.02
+glow_blend_mode = 0
+fog_sun_scatter = 0.4
+volumetric_fog_density = 0.01
+volumetric_fog_emission = Color(1, 1, 1, 1)
+adjustment_enabled = true
+adjustment_contrast = 1.3
+adjustment_saturation = 1.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lquwl"]
+shader = ExtResource("4_1bvp3")
+shader_parameter/color_depth = 5
+shader_parameter/dithering = true
+shader_parameter/resolution_scale = 3
+
+[node name="Main" type="Node3D" unique_id=2057416088]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=914731877]
+transform = Transform3D(1, 0, 0, 0, 0.029003324, 0.9995793, 0, -0.9995793, 0.029003324, 1.8004556, 9.078211, 0)
+
+[node name="Rock" parent="." unique_id=1214541470 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.134676, 0)
+
+[node name="Player" parent="." unique_id=252917890 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.715214, 4.325244, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1682418487]
+environment = SubResource("Environment_h2yge")
+
+[node name="Root" parent="." unique_id=1494319838 instance=ExtResource("3_h2yge")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=481972536]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1729462229]
+material = SubResource("ShaderMaterial_lquwl")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1

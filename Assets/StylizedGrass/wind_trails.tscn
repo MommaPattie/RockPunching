@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://jahqy3t3sj17"]
+
+[sub_resource type="Gradient" id="Gradient_vjwv1"]
+offsets = PackedFloat32Array(0.1125, 0.366667, 0.641667)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6mf4d"]
+gradient = SubResource("Gradient_vjwv1")
+
+[sub_resource type="Curve" id="Curve_cd3cp"]
+_limits = [-10.0, 10.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.25, 4), 0.0, 0.0, 0, 0, Vector2(0.75, -8), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_ihnn7"]
+curve = SubResource("Curve_cd3cp")
+
+[sub_resource type="Curve" id="Curve_1ytff"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.237132, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ajbcw"]
+curve = SubResource("Curve_1ytff")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tauai"]
+particle_flag_rotate_y = true
+emission_shape = 3
+emission_box_extents = Vector3(5, 0, 20)
+direction = Vector3(0, 1, 0)
+spread = 0.0
+flatness = 1.0
+initial_velocity_min = 20.0
+initial_velocity_max = 40.0
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -2.0
+radial_accel_max = 2.0
+radial_accel_curve = SubResource("CurveTexture_ihnn7")
+color_ramp = SubResource("GradientTexture1D_6mf4d")
+turbulence_noise_strength = 0.1
+turbulence_influence_min = 0.01
+turbulence_influence_max = 0.01
+turbulence_influence_over_life = SubResource("CurveTexture_ajbcw")
+
+[sub_resource type="Curve" id="Curve_froaw"]
+_data = [Vector2(0, 0), 0.0, 7.40474, 0, 0, Vector2(0.232877, 1), 0.0, 0.0, 0, 0, Vector2(0.804795, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -7.8919, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8m1uj"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_keep_scale = true
+use_particle_trails = true
+
+[sub_resource type="TubeTrailMesh" id="TubeTrailMesh_pk277"]
+material = SubResource("StandardMaterial3D_8m1uj")
+radius = 0.2
+sections = 12
+curve = SubResource("Curve_froaw")
+
+[node name="WindTrails" type="GPUParticles3D" unique_id=1924917389]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+lifetime = 6.0
+explosiveness = 0.5
+transform_align = 2
+trail_enabled = true
+trail_lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_tauai")
+draw_pass_1 = SubResource("TubeTrailMesh_pk277")
