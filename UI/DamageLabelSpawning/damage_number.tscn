@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://03xrw8t5upyf"]
+
+[ext_resource type="Script" uid="uid://cb75te8d86ffy" path="res://UI/DamageLabelSpawning/damage_number.gd" id="1_44b0a"]
+
+[node name="DamageNumber" type="Label3D" unique_id=664840184]
+billboard = 1
+no_depth_test = true
+script = ExtResource("1_44b0a")

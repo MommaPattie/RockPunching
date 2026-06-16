@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://btyp8pfel7ixw"]
+
+[ext_resource type="Script" uid="uid://d2ay2kxoue8ik" path="res://UI/DamageLabelSpawning/damage_label_spawner.gd" id="1_oowoj"]
+[ext_resource type="PackedScene" uid="uid://03xrw8t5upyf" path="res://UI/DamageLabelSpawning/damage_number.tscn" id="2_abdaw"]
+
+[node name="DamageNumberSpawner" type="Node" unique_id=324367767]
+script = ExtResource("1_oowoj")
+damage_number_scene = ExtResource("2_abdaw")

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://8s8luak16dyn"]
+
+[ext_resource type="PackedScene" uid="uid://cujwifpvnyjwj" path="res://Assets/kenney_nature-kit/Models/GLTF format/log_large.glb" id="1_7g07o"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7g07o"]
+size = Vector3(3.9935913, 1.4035339, 1.3665771)
+
+[node name="LargeLog" type="RigidBody3D" unique_id=1453343928]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+mass = 50.0
+
+[node name="log_large2" parent="." unique_id=1250714004 instance=ExtResource("1_7g07o")]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=201721813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030426025, 0.48833585, 0.008483887)
+shape = SubResource("BoxShape3D_7g07o")

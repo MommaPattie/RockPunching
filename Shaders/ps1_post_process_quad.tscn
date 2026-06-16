@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://toax58wnxkr5"]
+
+[ext_resource type="Shader" uid="uid://w0tft8l3mgx7" path="res://Shaders/ps1_post_process.gdshader" id="1_ivfvc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xjo4r"]
+render_priority = 127
+shader = ExtResource("1_ivfvc")
+shader_parameter/color_depth = 5
+shader_parameter/dithering = true
+shader_parameter/resolution_scale = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_2aw5v"]
+size = Vector2(2, 2)
+
+[node name="PS1_Post_Processor" type="MeshInstance3D" unique_id=1337208237]
+material_override = SubResource("ShaderMaterial_xjo4r")
+transparency = 1.0
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_2aw5v")

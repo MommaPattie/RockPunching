@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://gcoa57p4lxeg"]
+
+[ext_resource type="Script" uid="uid://bhofw5fc7gh6b" path="res://Objects/player/player.gd" id="1_rkbax"]
+[ext_resource type="PackedScene" uid="uid://b2l1rx8xvsmdo" path="res://Objects/player/arms.tscn" id="3_3o3u1"]
+[ext_resource type="Texture2D" uid="uid://dmbme4dic8sg0" path="res://Objects/player/reticle.png" id="3_g1dw6"]
+[ext_resource type="Script" uid="uid://bqyatvj27iyct" path="res://Objects/player/interaction_controller.gd" id="4_0dui8"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kqu6x"]
+height = 3.4267578
+
+[node name="Player" type="CharacterBody3D" unique_id=2092026850 groups=["player"]]
+script = ExtResource("1_rkbax")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=17067119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7217662, 0)
+shape = SubResource("CapsuleShape3D_kqu6x")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=843385241]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.858288, 0)
+
+[node name="InteractRaycast" type="RayCast3D" parent="Camera3D" unique_id=399212338]
+unique_name_in_owner = true
+target_position = Vector3(0, 0, -2)
+collide_with_areas = true
+debug_shape_thickness = 1
+
+[node name="Arms" parent="Camera3D" unique_id=1023678420 instance=ExtResource("3_3o3u1")]
+unique_name_in_owner = true
+transform = Transform3D(-0.9999254, 0, 0.012216892, 0, 1, 0, -0.012216892, 0, -0.9999254, 0, -1.678937, 0)
+
+[node name="Reticle" type="TextureRect" parent="." unique_id=259044453]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.75
+offset_top = -18.75
+offset_right = 18.75
+offset_bottom = 18.75
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_g1dw6")
+expand_mode = 1
+
+[node name="Components" type="Node" parent="." unique_id=468242741]
+
+[node name="InteractionController" type="Node" parent="Components" unique_id=927105036]
+unique_name_in_owner = true
+script = ExtResource("4_0dui8")
