@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://2pfpvjm7krcb" path="res://Util/Composition/hitbox_component.gd" id="5_hm3xr"]
 [ext_resource type="PackedScene" uid="uid://c1waglosqcn6v" path="res://damage_number_spawner.tscn" id="6_hm3xr"]
 [ext_resource type="FontFile" uid="uid://deo7mhv7p8fdu" path="res://Assets/Fonts/zig.ttf" id="7_ialjp"]
+[ext_resource type="Script" uid="uid://bppk3v1pcna0i" path="res://Objects/Rocks/vfx_spawner.gd" id="8_rnlvn"]
+[ext_resource type="PackedScene" uid="uid://c6qbqkas372be" path="res://VFX/Debris/vfx_debris.tscn" id="9_prort"]
 
 [sub_resource type="Gradient" id="Gradient_46y1q"]
 colors = PackedColorArray(0.54763263, 0.5476326, 0.5476326, 1, 1, 1, 1, 1)
@@ -66,7 +68,7 @@ script = ExtResource("1_awjyg")
 
 [node name="rock1" parent="." unique_id=1496788821 instance=ExtResource("1_68h2w")]
 
-[node name="Icosphere" parent="rock1" index="0" unique_id=1451524840]
+[node name="Icosphere" parent="rock1" index="0" unique_id=756588998]
 surface_material_override/0 = SubResource("ShaderMaterial_gtey5")
 
 [node name="Outline" type="MeshInstance3D" parent="rock1/Icosphere" index="0" unique_id=2145567170]
@@ -103,5 +105,17 @@ health_component = NodePath("../HealthComponent")
 critical_hit_color = Color(0.61960787, 0.36862746, 0.05882353, 1)
 vertical_rise = Vector2(1, 2)
 tween_length = 1.42
+
+[node name="VFXSpawner" type="Node3D" parent="." unique_id=189777801 node_paths=PackedStringArray("health_component")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33668995, 0)
+script = ExtResource("8_rnlvn")
+health_component = NodePath("../HealthComponent")
+HIT_FX = Array[PackedScene]([ExtResource("9_prort")])
+
+[node name="GPUParticlesAttractorBox3D" type="GPUParticlesAttractorBox3D" parent="." unique_id=1761893964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09262848, 0.51831055, 0.21459198)
+strength = -5.0
+attenuation = -2.0
+size = Vector3(8.107803, 5.9174805, 8.712326)
 
 [editable path="rock1"]

@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="RockGameTestGround"
-run/main_scene="res://main.tscn"
+config/name="RockPunching"
+run/main_scene="uid://cekcg2064y750"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
 

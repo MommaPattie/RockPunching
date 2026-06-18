@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://c6qbqkas372be"]
+
+[ext_resource type="ArrayMesh" uid="uid://b5fmnc7hhvvy2" path="res://Assets/models/debris/sm_debris_1.obj" id="1_b3sjk"]
+[ext_resource type="Script" uid="uid://chxivlgrjfska" path="res://VFX/Debris/vfx_debris.gd" id="1_py8ce"]
+[ext_resource type="Shader" uid="uid://1q0cmd0v3d5j" path="res://Shaders/ps1.gdshader" id="2_ikfof"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_py8ce"]
+
+[sub_resource type="Gradient" id="Gradient_g5yh8"]
+colors = PackedColorArray(0.54901963, 0.54901963, 0.54901963, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_31ptb"]
+gradient = SubResource("Gradient_g5yh8")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4oq0a"]
+render_priority = 0
+shader = ExtResource("2_ikfof")
+shader_parameter/albedo = SubResource("GradientTexture1D_31ptb")
+shader_parameter/jitter = 0.5
+shader_parameter/jitter_z_coordinate = true
+shader_parameter/jitter_depth_independent = true
+shader_parameter/affine_texture_mapping = true
+shader_parameter/alpha_scissor = 1.0
+
+[sub_resource type="Curve" id="Curve_ikfof"]
+_data = [Vector2(0, 1), 0.0, -2.4596095, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_g5yh8"]
+curve = SubResource("Curve_ikfof")
+
+[sub_resource type="Curve" id="Curve_31ptb"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.63739836, 0.94498616), -0.16880548, -0.16880548, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_4oq0a"]
+curve = SubResource("Curve_31ptb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_231ax"]
+particle_flag_rotate_y = true
+emission_shape = 1
+emission_sphere_radius = 0.3
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, 1, 0)
+spread = 15.0
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+radial_velocity_min = 0.99997765
+radial_velocity_max = 1.9999776
+radial_velocity_curve = SubResource("CurveTexture_g5yh8")
+gravity = Vector3(0, -50, 0)
+scale_min = 0.099999994
+scale_max = 0.19999999
+scale_curve = SubResource("CurveTexture_4oq0a")
+collision_mode = 1
+collision_friction = 0.8
+collision_bounce = 0.3
+collision_use_scale = true
+
+[node name="VFX_Debris" type="Node3D" unique_id=795628304]
+script = ExtResource("1_py8ce")
+
+[node name="debris_particles" type="GPUParticles3D" parent="." unique_id=1401970727]
+unique_name_in_owner = true
+material_override = SubResource("StandardMaterial3D_py8ce")
+material_overlay = SubResource("ShaderMaterial_4oq0a")
+amount = 3
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_231ax")
+draw_pass_1 = ExtResource("1_b3sjk")
